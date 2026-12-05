@@ -7,6 +7,40 @@ import { type Lang, t, withLocale, stripLocale } from "@/lib/i18n";
 import CurrencySwitcher from "./CurrencySwitcher";
 import { useSignupModal } from "./SignupModal";
 
+function Flag({ code }: { code: Lang }) {
+  if (code === "da") {
+    return (
+      <svg viewBox="0 0 37 28" width="20" height="14" aria-hidden="true">
+        <rect width="37" height="28" fill="#C60C30" />
+        <rect x="12" width="4" height="28" fill="#fff" />
+        <rect y="12" width="37" height="4" fill="#fff" />
+      </svg>
+    );
+  }
+  if (code === "es") {
+    return (
+      <svg viewBox="0 0 30 20" width="20" height="14" aria-hidden="true">
+        <rect width="30" height="20" fill="#AA151B" />
+        <rect y="5" width="30" height="10" fill="#F1BF00" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 60 30" width="20" height="14" aria-hidden="true">
+      <clipPath id="ml-gb">
+        <rect width="60" height="30" />
+      </clipPath>
+      <g clipPath="url(#ml-gb)">
+        <rect width="60" height="30" fill="#012169" />
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="10" />
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" strokeWidth="6" />
+        <path d="M30,0 V30 M0,15 H60" stroke="#fff" strokeWidth="16" />
+        <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" strokeWidth="10" />
+      </g>
+    </svg>
+  );
+}
+
 export default function SiteNav({
   active,
   lang = "da",
@@ -22,7 +56,6 @@ export default function SiteNav({
   const tr = t(lang).nav;
   const bare = stripLocale(pathname);
   const langs: Lang[] = ["da", "en", "es"];
-  const langFlag: Record<Lang, string> = { da: "🇩🇰", en: "🇬🇧", es: "🇪🇸" };
   const langName: Record<Lang, string> = { da: "Dansk", en: "English", es: "Español" };
 
   const pickLang = (code: Lang) => {
@@ -158,7 +191,7 @@ export default function SiteNav({
                 title={langName[code]}
                 hrefLang={code}
               >
-                <span aria-hidden="true">{langFlag[code]}</span>
+                <Flag code={code} />
               </Link>
             ))}
           </span>
@@ -321,10 +354,15 @@ export default function SiteNav({
           justify-content: center;
           border: 1px solid var(--line);
           border-radius: 99px;
-          padding: 4px 8px;
-          font-size: 16px;
-          line-height: 1;
+          padding: 5px 8px;
+          line-height: 0;
           transition: border-color 0.15s ease;
+        }
+        .links :global(a.lng svg) {
+          display: block;
+          width: 20px;
+          height: 14px;
+          border-radius: 2px;
         }
         .links :global(a.lng.on) {
           color: var(--accent, #2bd576);
