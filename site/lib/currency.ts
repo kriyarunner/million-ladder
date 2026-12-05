@@ -11,21 +11,21 @@ export type Currency = {
   flag: string;
   prefix: boolean; // symbol før tallet?
   sep: string; // tusind-separator
-  name: { da: string; en: string };
+  name: { da: string; en: string; es: string };
 };
 
 export const CURRENCIES: Currency[] = [
-  { code: "USD", symbol: "$", flag: "🇺🇸", prefix: true, sep: ",", name: { da: "US-dollar", en: "US dollar" } },
-  { code: "EUR", symbol: "€", flag: "🇪🇺", prefix: true, sep: ".", name: { da: "Euro", en: "Euro" } },
-  { code: "GBP", symbol: "£", flag: "🇬🇧", prefix: true, sep: ",", name: { da: "Britiske pund", en: "British pound" } },
-  { code: "DKK", symbol: "kr.", flag: "🇩🇰", prefix: false, sep: ".", name: { da: "Danske kroner", en: "Danish krone" } },
-  { code: "SEK", symbol: "kr", flag: "🇸🇪", prefix: false, sep: ".", name: { da: "Svenske kroner", en: "Swedish krona" } },
-  { code: "NOK", symbol: "kr", flag: "🇳🇴", prefix: false, sep: ".", name: { da: "Norske kroner", en: "Norwegian krone" } },
-  { code: "CHF", symbol: "CHF", flag: "🇨🇭", prefix: true, sep: ".", name: { da: "Schweizerfranc", en: "Swiss franc" } },
-  { code: "JPY", symbol: "¥", flag: "🇯🇵", prefix: true, sep: ",", name: { da: "Japanske yen", en: "Japanese yen" } },
-  { code: "CAD", symbol: "CA$", flag: "🇨🇦", prefix: true, sep: ",", name: { da: "Canadiske dollar", en: "Canadian dollar" } },
-  { code: "AUD", symbol: "A$", flag: "🇦🇺", prefix: true, sep: ",", name: { da: "Australske dollar", en: "Australian dollar" } },
-  { code: "INR", symbol: "₹", flag: "🇮🇳", prefix: true, sep: ",", name: { da: "Indiske rupee", en: "Indian rupee" } },
+  { code: "USD", symbol: "$", flag: "🇺🇸", prefix: true, sep: ",", name: { da: "US-dollar", en: "US dollar", es: "Dólar estadounidense" } },
+  { code: "EUR", symbol: "€", flag: "🇪🇺", prefix: true, sep: ".", name: { da: "Euro", en: "Euro", es: "Euro" } },
+  { code: "GBP", symbol: "£", flag: "🇬🇧", prefix: true, sep: ",", name: { da: "Britiske pund", en: "British pound", es: "Libra esterlina" } },
+  { code: "DKK", symbol: "kr.", flag: "🇩🇰", prefix: false, sep: ".", name: { da: "Danske kroner", en: "Danish krone", es: "Corona danesa" } },
+  { code: "SEK", symbol: "kr", flag: "🇸🇪", prefix: false, sep: ".", name: { da: "Svenske kroner", en: "Swedish krona", es: "Corona sueca" } },
+  { code: "NOK", symbol: "kr", flag: "🇳🇴", prefix: false, sep: ".", name: { da: "Norske kroner", en: "Norwegian krone", es: "Corona noruega" } },
+  { code: "CHF", symbol: "CHF", flag: "🇨🇭", prefix: true, sep: ".", name: { da: "Schweizerfranc", en: "Swiss franc", es: "Franco suizo" } },
+  { code: "JPY", symbol: "¥", flag: "🇯🇵", prefix: true, sep: ",", name: { da: "Japanske yen", en: "Japanese yen", es: "Yen japonés" } },
+  { code: "CAD", symbol: "CA$", flag: "🇨🇦", prefix: true, sep: ",", name: { da: "Canadiske dollar", en: "Canadian dollar", es: "Dólar canadiense" } },
+  { code: "AUD", symbol: "A$", flag: "🇦🇺", prefix: true, sep: ",", name: { da: "Australske dollar", en: "Australian dollar", es: "Dólar australiano" } },
+  { code: "INR", symbol: "₹", flag: "🇮🇳", prefix: true, sep: ",", name: { da: "Indiske rupee", en: "Indian rupee", es: "Rupia india" } },
 ];
 
 export const DEFAULT_CURRENCY: Currency =
@@ -37,7 +37,9 @@ export function currencyFromCode(code?: string | null): Currency {
 
 /** Standard-valuta ud fra sprog, kun når brugeren ikke selv har valgt. */
 export function defaultCurrencyForLang(lang: Lang): Currency {
-  return lang === "en" ? currencyFromCode("USD") : currencyFromCode("DKK");
+  if (lang === "en") return currencyFromCode("USD");
+  if (lang === "es") return currencyFromCode("EUR");
+  return currencyFromCode("DKK");
 }
 
 /** Grupperet tal uden symbol, fx "1,000,000" / "1.000.000". */

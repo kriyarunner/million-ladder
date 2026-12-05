@@ -5,7 +5,7 @@ const LOGO_URL = `${SITE_URL}/icon-512.png`;
 
 function withLang(lang: Lang, path: string) {
   if (lang === "da") return `${SITE_URL}${path}`;
-  return `${SITE_URL}/en${path}`;
+  return `${SITE_URL}/${lang}${path}`;
 }
 
 type Copy = {
@@ -62,6 +62,37 @@ function copyFor(lang: Lang): Copy {
         "Million Ladder is a motivation and decluttering app. Not financial advice, and we promise no financial gain.",
       unsubPre: "Don't want these emails? ",
       unsubLink: "Unsubscribe here.",
+    };
+  }
+  if (lang === "es") {
+    return {
+      subject: "Bienvenido 🪜 tu primer paso hacia un millón",
+      preheader: "Estás en la lista. Aquí va tu primer paso pequeño.",
+      eyebrow: "TU CAMINO EMPIEZA AQUÍ",
+      greeting: "Hola,",
+      h1: "Bienvenido a Million Ladder",
+      intro:
+        "Gracias por apuntarte. La idea es simple: no necesitas una fortuna para empezar — empiezas con lo que ya tienes.",
+      stepBadge: "TU PRIMER PASO · 5 MIN",
+      stepTitle: "Encuentra una cosa hoy",
+      stepBody:
+        "Mira a tu alrededor y encuentra <b>una</b> cosa que no hayas tocado en el último año. Un móvil viejo, unos zapatos, algo en un cajón. No es desorden — es tu capital inicial. Aún no tienes que venderlo. Solo elígelo.",
+      expectTitle: "Qué puedes esperar de nosotros",
+      expect: [
+        "<b>Una guía cada lunes</b> — un hallazgo o un truco concreto que te sube un paso.",
+        "<b>La primera noticia</b> en cuanto la app y el reto de 37 días estén en marcha.",
+        "Nunca spam. Solo lo que marca la diferencia. Date de baja cuando quieras.",
+      ],
+      ctaPrimary: "Lee: Cómo encontrar lo más valioso de tu casa →",
+      ctaPrimaryUrl: withLang("es", "/blog/find-de-mest-vaerdifulde-ting"),
+      ctaSecondary: "O prueba el reto gratis de 37 días →",
+      ctaSecondaryUrl: withLang("es", "/udfordring"),
+      followLead: "Mientras tanto, sigue el camino:",
+      signoff: "Nos vemos en la escalera,<br/>— Million Ladder",
+      disclaimer:
+        "Million Ladder es una app para motivarte a ordenar y vender. No es asesoramiento financiero y no prometemos ningún beneficio.",
+      unsubPre: "¿No quieres estos correos? ",
+      unsubLink: "Date de baja aquí.",
     };
   }
   return {
@@ -257,6 +288,56 @@ function dripContent(lang: Lang): Record<DripStage, DripCopy> {
       },
     };
   }
+  if (lang === "es") {
+    return {
+      2: {
+        subject: "La primera venta es la más difícil — así se hace",
+        eyebrow: "DÍA 2 · TU SIGUIENTE PASO",
+        heading: "La primera venta es la más difícil",
+        paragraphs: [
+          "La mayoría no llega a la primera venta porque no sabe por dónde empezar. Vamos a ponerlo fácil: encuentra <b>una</b> cosa hoy que no hayas usado en el último año.",
+          "No tiene que ser grande. Un móvil viejo, unos zapatos, un libro. Apártalo, haz una foto junto a una ventana y escribe un anuncio corto y honesto.",
+          "En eso consiste Million Ladder: un paso pequeño que sí puedes dar hoy.",
+        ],
+        ctaLabel: "Los 7 sitios de casa que esconden valor →",
+        ctaUrl: withLang("es", "/blog/find-de-mest-vaerdifulde-ting"),
+      },
+      3: {
+        subject: 'Por qué 37 pasos — y no "hazte millonario"',
+        eyebrow: "DÍA 5 · LA MENTALIDAD",
+        heading: "¿Por qué 37 pasos?",
+        paragraphs: [
+          '"Hazte millonario" es imposible de poner en marcha. "Vende una cosa hoy" no lo es.',
+          "Por eso el camino se divide en 37 pasos. Cada paso es lo bastante pequeño como para darlo, y eso es lo que crea impulso. No es fuerza de voluntad, sino una cadena de acciones pequeñas y terminadas.",
+        ],
+        ctaLabel: "Lee: los pasos pequeños ganan a los grandes saltos →",
+        ctaUrl: withLang("es", "/blog/smaa-skridt-slaar-store-spring"),
+      },
+      4: {
+        subject: "La app que siempre te muestra el siguiente paso",
+        eyebrow: "DÍA 9 · CONOCE LA APP",
+        heading: "Siempre tu siguiente paso",
+        paragraphs: [
+          "Cuando vendes y reinviertes, es fácil perder de vista dónde estás. Para eso está la app de Million Ladder: te muestra exactamente lo que falta para el siguiente paso, y los pocos pasos que quedan de verdad hasta la cima.",
+          "Es gratis y no necesita cuenta. Te avisamos en cuanto esté lista — ya estás en la lista.",
+        ],
+        ctaLabel: "Prueba el reto gratis de 37 días →",
+        ctaUrl: withLang("es", "/udfordring"),
+      },
+      5: {
+        subject: "Da el primer paso — estamos contigo",
+        eyebrow: "DÍA 14 · TE TOCA A TI",
+        heading: "Ahora, da el primer paso",
+        paragraphs: [
+          "Ya tienes la idea, el método y las herramientas. Solo queda lo importante: dar el primer paso.",
+          "Elige una cosa. Véndela esta semana. Reinvierte con calma. Repite.",
+          "Comparte tu camino y mira a otros en TikTok e Instagram (@millionladderapp): se hace mejor en compañía.",
+        ],
+        ctaLabel: "Empieza el reto →",
+        ctaUrl: withLang("es", "/udfordring"),
+      },
+    };
+  }
   return {
     2: {
       subject: "Det første salg er det sværeste — her er hvordan",
@@ -315,12 +396,19 @@ export function buildDripEmail(
 ): { subject: string; html: string } {
   const c = dripContent(lang)[stage];
   const unsubPre =
-    lang === "en" ? "Don't want these emails? " : "Vil du ikke have flere mails? ";
-  const unsubLink = lang === "en" ? "Unsubscribe here." : "Afmeld her.";
+    lang === "en"
+      ? "Don't want these emails? "
+      : lang === "es"
+        ? "¿No quieres estos correos? "
+        : "Vil du ikke have flere mails? ";
+  const unsubLink =
+    lang === "en" ? "Unsubscribe here." : lang === "es" ? "Date de baja aquí." : "Afmeld her.";
   const disclaimer =
     lang === "en"
       ? "Million Ladder is a motivation and decluttering app. Not financial advice, and we promise no financial gain."
-      : "Million Ladder er en motivations- og oprydnings-app. Ikke finansiel rådgivning, og vi lover ingen økonomisk gevinst.";
+      : lang === "es"
+        ? "Million Ladder es una app para motivarte a ordenar y vender. No es asesoramiento financiero y no prometemos ningún beneficio."
+        : "Million Ladder er en motivations- og oprydnings-app. Ikke finansiel rådgivning, og vi lover ingen økonomisk gevinst.";
 
   const paragraphs = c.paragraphs
     .map(

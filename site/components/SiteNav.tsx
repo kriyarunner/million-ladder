@@ -20,8 +20,14 @@ export default function SiteNav({
   const { open: openSignup } = useSignupModal();
   const pathname = usePathname() || "/";
   const tr = t(lang).nav;
-  const other: Lang = lang === "en" ? "da" : "en";
-  const switchHref = withLocale(other, stripLocale(pathname));
+  const bare = stripLocale(pathname);
+  const langs: Lang[] = ["da", "en", "es"];
+  const langLabel: Record<Lang, string> = { da: "DA", en: "EN", es: "ES" };
+
+  const pickLang = (code: Lang) => {
+    document.cookie = `ml_lang=${code}; path=/; max-age=31536000; samesite=lax`;
+    close();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -31,10 +37,6 @@ export default function SiteNav({
   }, []);
 
   const close = () => setOpen(false);
-  const pickLang = () => {
-    document.cookie = `ml_lang=${other}; path=/; max-age=31536000; samesite=lax`;
-    close();
-  };
 
   const handleShare = async () => {
     const url =
@@ -79,7 +81,7 @@ export default function SiteNav({
         <button
           type="button"
           className={`burger ${open ? "x" : ""}`}
-          aria-label={open ? "Luk menu" : "Åbn menu"}
+          aria-label={open ? tr.closeMenu : tr.openMenu}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -144,14 +146,20 @@ export default function SiteNav({
             </svg>
             {copied ? tr.shareCopied : tr.share}
           </button>
-          <Link
-            href={switchHref}
-            className="lng"
-            onClick={pickLang}
-            aria-label={tr.switchAria}
-          >
-            {tr.switchTo}
-          </Link>
+          <span className="lngs">
+            {langs.map((code) => (
+              <Link
+                key={code}
+                href={withLocale(code, bare)}
+                className={`lng${code === lang ? " on" : ""}`}
+                onClick={() => pickLang(code)}
+                aria-label={langLabel[code]}
+                hrefLang={code}
+              >
+                {langLabel[code]}
+              </Link>
+            ))}
+          </span>
           <Link
             href={withLocale(lang, "/#download")}
             className="cta"
@@ -301,15 +309,23 @@ export default function SiteNav({
         .links :global(a.cta:active) {
           transform: scale(0.96);
         }
+        .links :global(.lngs) {
+          display: inline-flex;
+          gap: 4px;
+        }
         .links :global(a.lng) {
           border: 1px solid var(--line);
           border-radius: 99px;
-          padding: 6px 13px;
-          font-size: 12.5px;
+          padding: 6px 10px;
+          font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.01em;
           color: var(--muted);
           transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .links :global(a.lng.on) {
+          color: var(--accent, #2bd576);
+          border-color: var(--accent, #2bd576);
         }
         .links :global(a.lng::after) {
           display: none;

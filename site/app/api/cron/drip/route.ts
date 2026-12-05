@@ -23,14 +23,17 @@ type BrevoContact = {
 };
 
 function unsubscribeUrl(lang: Lang, email: string): string {
-  const base =
-    lang === "en" ? `${SITE_URL}/en/unsubscribe` : `${SITE_URL}/unsubscribe`;
+  const prefix = lang === "da" ? "" : `/${lang}`;
+  const base = `${SITE_URL}${prefix}/unsubscribe`;
   return `${base}?e=${encodeURIComponent(email)}&t=${signEmail(email)}`;
 }
 
 function langOf(c: BrevoContact): Lang {
   const raw = c.attributes?.LANGUAGE;
-  return typeof raw === "string" && raw.toLowerCase() === "en" ? "en" : "da";
+  if (typeof raw !== "string") return "da";
+  const v = raw.toLowerCase();
+  if (v === "en" || v === "es" || v === "da") return v;
+  return "da";
 }
 
 function stageOf(c: BrevoContact): number | null {

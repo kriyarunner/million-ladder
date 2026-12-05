@@ -24,6 +24,7 @@ export async function generateMetadata({
       languages: {
         "da-DK": `https://millionladder.com/blog/${post.slug}`,
         en: url,
+        es: `https://millionladder.com/es/blog/${post.slug}`,
         "x-default": `https://millionladder.com/blog/${post.slug}`,
       },
     },

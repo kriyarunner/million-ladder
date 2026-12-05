@@ -34,7 +34,7 @@ export default function CurrencySwitcher({
     };
   }, [open]);
 
-  const label = lang === "en" ? "Currency" : "Valuta";
+  const label = lang === "en" ? "Currency" : lang === "es" ? "Moneda" : "Valuta";
 
   return (
     <div className="ccy" ref={ref}>

@@ -114,7 +114,7 @@ export default function ComingSoon({ lang = "da" }: { lang?: Lang }) {
             {count !== null && count >= COUNT_THRESHOLD ? (
               <span>
                 {tr.countPre}
-                <b>{count.toLocaleString(lang === "en" ? "en-US" : "da-DK")}</b>
+                <b>{count.toLocaleString(lang === "en" ? "en-US" : lang === "es" ? "es-ES" : "da-DK")}</b>
                 {tr.countPost}
               </span>
             ) : (

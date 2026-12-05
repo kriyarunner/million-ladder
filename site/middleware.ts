@@ -13,45 +13,58 @@ function isExcluded(pathname: string): boolean {
   );
 }
 
-function prefersDanish(req: NextRequest): boolean {
+function preferredLocale(req: NextRequest): "da" | "en" | "es" {
   const al = (req.headers.get("accept-language") ?? "").toLowerCase();
   const first = al.split(",")[0]?.trim() ?? "";
-  return first.startsWith("da");
+  if (first.startsWith("da")) return "da";
+  if (first.startsWith("es")) return "es";
+  return "en";
+}
+
+function pathLocale(pathname: string): "da" | "en" | "es" {
+  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
+  if (pathname === "/es" || pathname.startsWith("/es/")) return "es";
+  return "da";
+}
+
+function stripLocalePath(pathname: string): string {
+  if (pathname === "/en" || pathname === "/es") return "/";
+  if (pathname.startsWith("/en/") || pathname.startsWith("/es/")) return pathname.slice(3);
+  return pathname;
+}
+
+function withLocalePath(locale: "da" | "en" | "es", bare: string): string {
+  if (locale === "da") return bare;
+  if (bare === "/") return `/${locale}`;
+  return `/${locale}${bare}`;
 }
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (isExcluded(pathname)) return NextResponse.next();
 
-  const isEn = pathname === "/en" || pathname.startsWith("/en/");
+  const current = pathLocale(pathname);
   const cookie = req.cookies.get("ml_lang")?.value;
+  const saved = cookie === "da" || cookie === "en" || cookie === "es" ? cookie : null;
 
-  const toEn = (url: URL) => {
-    url.pathname = pathname === "/" ? "/en" : `/en${pathname}`;
-    return url;
-  };
-  const toDa = (url: URL) => {
-    url.pathname = pathname === "/en" ? "/" : pathname.slice(3);
-    return url;
-  };
-
-  // Explicit choice (cookie) always wins.
-  if (cookie === "en" && !isEn) {
-    return NextResponse.redirect(toEn(req.nextUrl.clone()));
-  }
-  if (cookie === "da" && isEn) {
-    return NextResponse.redirect(toDa(req.nextUrl.clone()));
+  if (saved && saved !== current) {
+    const url = req.nextUrl.clone();
+    url.pathname = withLocalePath(saved, stripLocalePath(pathname));
+    return NextResponse.redirect(url);
   }
 
-  // First visit, no cookie: auto-detect on the Danish (root) tree only.
-  // We never bounce people off an explicit /en URL.
-  if (!cookie && !isEn && !prefersDanish(req)) {
-    return NextResponse.redirect(toEn(req.nextUrl.clone()));
+  // First visit, no cookie: follow the browser, but never bounce an explicit /en or /es URL.
+  if (!saved && current === "da") {
+    const want = preferredLocale(req);
+    if (want !== "da") {
+      const url = req.nextUrl.clone();
+      url.pathname = withLocalePath(want, pathname);
+      return NextResponse.redirect(url);
+    }
   }
 
-  // Pass the active language to the root layout for <html lang>.
   const requestHeaders = new Headers(req.headers);
-  requestHeaders.set("x-ml-lang", isEn ? "en" : "da");
+  requestHeaders.set("x-ml-lang", current);
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
 

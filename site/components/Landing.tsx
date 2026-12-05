@@ -15,7 +15,7 @@ import { useSignupModal } from "./SignupModal";
 export default function Landing({ lang = "da" }: { lang?: Lang }) {
   const tr = t(lang).landing;
   const upcoming = upcomingByLang[lang];
-  const locale = lang === "en" ? "en-US" : "da-DK";
+  const locale = lang === "en" ? "en-US" : lang === "es" ? "es-ES" : "da-DK";
   const { currency } = useCurrency();
   const { open: openSignup } = useSignupModal();
   const nf = (n: number) => formatNum(n, currency);

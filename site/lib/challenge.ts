@@ -1,4 +1,5 @@
 import type { Lang } from "./i18n";
+import { WEEKS_ES } from "./challenge-es";
 
 export type Day = { d: number; title: string; task: string };
 export type Week = { n: number; focus: string; intro: string; days: Day[] };
@@ -164,10 +165,12 @@ const WEEKS_EN: Week[] = [
 ];
 
 export function getWeeks(lang: Lang): Week[] {
+  if (lang === "es") return WEEKS_ES;
   return lang === "en" ? WEEKS_EN : WEEKS_DA;
 }
 
 export const resetConfirm: Record<Lang, string> = {
   da: "Nulstil din fremgang? Det kan ikke fortrydes.",
   en: "Reset your progress? This can't be undone.",
+  es: "¿Reiniciar tu progreso? No se puede deshacer.",
 };

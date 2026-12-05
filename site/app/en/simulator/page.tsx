@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       "da-DK": "https://millionladder.com/simulator",
       en: "https://millionladder.com/en/simulator",
+      es: "https://millionladder.com/es/simulator",
       "x-default": "https://millionladder.com/simulator",
     },
   },

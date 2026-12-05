@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function unsubscribeUrl(lang: Lang, email: string): string {
-  const base = lang === "en" ? `${SITE_URL}/en/unsubscribe` : `${SITE_URL}/unsubscribe`;
+  const prefix = lang === "da" ? "" : `/${lang}`;
+  const base = `${SITE_URL}${prefix}/unsubscribe`;
   const e = encodeURIComponent(email);
   const t = signEmail(email);
   return `${base}?e=${e}&t=${t}`;
@@ -159,17 +160,26 @@ export async function POST(req: Request) {
   }
 
   const email = payload.email;
-  const lang: Lang = payload.lang === "en" ? "en" : "da";
+  const lang: Lang =
+    payload.lang === "en" || payload.lang === "es" || payload.lang === "da"
+      ? payload.lang
+      : "da";
+
+  const err = (da: string, en: string, es: string) =>
+    lang === "en" ? en : lang === "es" ? es : da;
 
   if (typeof email !== "string" || !EMAIL_RE.test(email.trim())) {
-    return NextResponse.json({ error: "Ugyldig e-mail" }, { status: 400 });
+    return NextResponse.json(
+      { error: err("Ugyldig e-mail", "Invalid email", "Correo no válido") },
+      { status: 400 }
+    );
   }
 
   const apiKey = process.env.BREVO_API_KEY;
   const listId = process.env.BREVO_LIST_ID;
   if (!apiKey || !listId) {
     return NextResponse.json(
-      { error: "Tilmelding er ikke konfigureret endnu" },
+      { error: err("Tilmelding er ikke konfigureret endnu", "Signup isn't configured yet", "La suscripción aún no está configurada") },
       { status: 503 }
     );
   }
@@ -214,10 +224,13 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      { error: "Kunne ikke tilmelde lige nu" },
+      { error: err("Kunne ikke tilmelde lige nu", "Couldn't sign you up just now", "No se ha podido apuntarte ahora") },
       { status: 502 }
     );
   } catch {
-    return NextResponse.json({ error: "Serverfejl" }, { status: 500 });
+    return NextResponse.json(
+      { error: err("Serverfejl", "Server error", "Error del servidor") },
+      { status: 500 }
+    );
   }
 }

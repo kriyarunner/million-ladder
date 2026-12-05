@@ -13,6 +13,7 @@ type Entry = {
 function withAlternates(e: Entry): MetadataRoute.Sitemap[number] {
   const daUrl = `${BASE}${e.path}`;
   const enUrl = `${BASE}/en${e.path === "/" ? "" : e.path}`;
+  const esUrl = `${BASE}/es${e.path === "/" ? "" : e.path}`;
   return {
     url: daUrl,
     lastModified: e.lastModified ?? new Date(),
@@ -22,6 +23,7 @@ function withAlternates(e: Entry): MetadataRoute.Sitemap[number] {
       languages: {
         "da-DK": daUrl,
         en: enUrl,
+        es: esUrl,
         "x-default": daUrl,
       },
     },

@@ -1,4 +1,5 @@
 import type { Lang } from "./i18n";
+import { postsEs, upcomingEs } from "./posts-es";
 
 export type Block =
   | { t: "p"; c: string }
@@ -294,7 +295,7 @@ const postsEn: Post[] = [
   },
 ];
 
-const postsByLang: Record<Lang, Post[]> = { da: postsDa, en: postsEn };
+const postsByLang: Record<Lang, Post[]> = { da: postsDa, en: postsEn, es: postsEs };
 
 export const upcomingByLang: Record<
   Lang,
@@ -314,6 +315,7 @@ export const upcomingByLang: Record<
     teaser:
       "Every week we share one concrete find or trick that actually works. Sign up so you don't miss it.",
   },
+  es: upcomingEs,
 };
 
 export function getPosts(lang: Lang): Post[] {
@@ -331,7 +333,8 @@ export function allSlugs(): string[] {
 
 export function formatDate(iso: string, lang: Lang = "da"): string {
   const d = new Date(iso + "T00:00:00");
-  return d.toLocaleDateString(lang === "en" ? "en-GB" : "da-DK", {
+  const locale = lang === "en" ? "en-GB" : lang === "es" ? "es-ES" : "da-DK";
+  return d.toLocaleDateString(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",

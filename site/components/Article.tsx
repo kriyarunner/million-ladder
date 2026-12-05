@@ -103,7 +103,10 @@ export default function Article({
 
       <div className="shell">
         <article ref={artRef}>
-          <nav className="crumbs" aria-label="Sti">
+          <nav
+            className="crumbs"
+            aria-label={lang === "en" ? "Breadcrumb" : lang === "es" ? "Ruta" : "Sti"}
+          >
             <Link href={withLocale(lang, "/")}>{tr.crumbHome}</Link>
             <span>/</span>
             <Link href={withLocale(lang, "/blog")}>{tr.crumbGuides}</Link>

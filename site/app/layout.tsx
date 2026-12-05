@@ -92,7 +92,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const h = await headers();
-  const lang = h.get("x-ml-lang") === "en" ? "en" : "da";
+  const raw = h.get("x-ml-lang");
+  const lang = raw === "en" || raw === "es" ? raw : "da";
   const c = await cookies();
   const savedCcy = c.get("ml_ccy")?.value;
   const initialCcy = savedCcy

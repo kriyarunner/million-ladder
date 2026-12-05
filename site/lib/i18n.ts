@@ -1,26 +1,30 @@
-export type Lang = "da" | "en";
+import { es } from "./dict-es";
 
-export const LOCALES: Lang[] = ["da", "en"];
+export type Lang = "da" | "en" | "es";
+
+export const LOCALES: Lang[] = ["da", "en", "es"];
 export const DEFAULT_LANG: Lang = "da";
 
-/** Returnér locale ud fra en pathname (fx "/en/blog" -> "en"). */
+/** Returnér locale ud fra en pathname (fx "/en/blog" -> "en", "/es" -> "es"). */
 export function localeFromPath(pathname: string): Lang {
-  return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "da";
+  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
+  if (pathname === "/es" || pathname.startsWith("/es/")) return "es";
+  return "da";
 }
 
-/** Læg locale-præfiks på en intern sti. da = ingen præfiks, en = "/en". */
+/** Læg locale-præfiks på en intern sti. da = ingen præfiks, en = "/en", es = "/es". */
 export function withLocale(lang: Lang, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
   if (lang === "da") return clean;
-  if (clean === "/") return "/en";
-  if (clean.startsWith("/#")) return `/en${clean.slice(1)}`;
-  return `/en${clean}`;
+  if (clean === "/") return `/${lang}`;
+  if (clean.startsWith("/#")) return `/${lang}${clean.slice(1)}`;
+  return `/${lang}${clean}`;
 }
 
-/** Fjern locale-præfiks fra en sti (til at finde "samme side" på det andet sprog). */
+/** Fjern locale-præfiks fra en sti (til at finde "samme side" på et andet sprog). */
 export function stripLocale(pathname: string): string {
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/")) return pathname.slice(3);
+  if (pathname === "/en" || pathname === "/es") return "/";
+  if (pathname.startsWith("/en/") || pathname.startsWith("/es/")) return pathname.slice(3);
   return pathname;
 }
 
@@ -727,5 +731,6 @@ export const dict = {
 export type Dict = (typeof dict)["da"];
 
 export function t(lang: Lang): Dict {
-  return dict[lang] as Dict;
+  if (lang === "es") return es as unknown as Dict;
+  return (lang === "en" ? dict.en : dict.da) as Dict;
 }
