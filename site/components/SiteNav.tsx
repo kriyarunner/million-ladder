@@ -22,7 +22,8 @@ export default function SiteNav({
   const tr = t(lang).nav;
   const bare = stripLocale(pathname);
   const langs: Lang[] = ["da", "en", "es"];
-  const langLabel: Record<Lang, string> = { da: "DA", en: "EN", es: "ES" };
+  const langFlag: Record<Lang, string> = { da: "🇩🇰", en: "🇬🇧", es: "🇪🇸" };
+  const langName: Record<Lang, string> = { da: "Dansk", en: "English", es: "Español" };
 
   const pickLang = (code: Lang) => {
     document.cookie = `ml_lang=${code}; path=/; max-age=31536000; samesite=lax`;
@@ -153,10 +154,11 @@ export default function SiteNav({
                 href={withLocale(code, bare)}
                 className={`lng${code === lang ? " on" : ""}`}
                 onClick={() => pickLang(code)}
-                aria-label={langLabel[code]}
+                aria-label={langName[code]}
+                title={langName[code]}
                 hrefLang={code}
               >
-                {langLabel[code]}
+                <span aria-hidden="true">{langFlag[code]}</span>
               </Link>
             ))}
           </span>
@@ -314,14 +316,15 @@ export default function SiteNav({
           gap: 4px;
         }
         .links :global(a.lng) {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
           border: 1px solid var(--line);
           border-radius: 99px;
-          padding: 6px 10px;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.01em;
-          color: var(--muted);
-          transition: color 0.15s ease, border-color 0.15s ease;
+          padding: 4px 8px;
+          font-size: 16px;
+          line-height: 1;
+          transition: border-color 0.15s ease;
         }
         .links :global(a.lng.on) {
           color: var(--accent, #2bd576);
@@ -331,7 +334,6 @@ export default function SiteNav({
           display: none;
         }
         .links :global(a.lng:hover) {
-          color: #fff;
           border-color: var(--muted);
         }
         .links :global(button.shr) {
