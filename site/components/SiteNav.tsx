@@ -278,7 +278,7 @@ export default function SiteNav({
         .links {
           display: flex;
           align-items: center;
-          gap: 28px;
+          gap: 24px;
           font-size: 14.5px;
           font-weight: 600;
         }
@@ -330,11 +330,15 @@ export default function SiteNav({
           line-height: 1.5;
         }
         .links :global(a.cta) {
+          display: inline-flex;
+          align-items: center;
+          flex-shrink: 0;
           color: #05130b;
           background: linear-gradient(135deg, var(--accent), var(--accent2));
           padding: 9px 18px;
           border-radius: 99px;
           font-weight: 800;
+          white-space: nowrap;
           box-shadow: 0 6px 18px rgba(43, 213, 118, 0.25);
           transition: transform 0.12s ease, box-shadow 0.2s ease;
         }
