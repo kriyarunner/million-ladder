@@ -188,6 +188,7 @@ export default function SiteNav({
                 className={`lng${code === lang ? " on" : ""}`}
                 onClick={() => pickLang(code)}
                 aria-label={langName[code]}
+                aria-current={code === lang ? "true" : undefined}
                 title={langName[code]}
                 hrefLang={code}
               >
